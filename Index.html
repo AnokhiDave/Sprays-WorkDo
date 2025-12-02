@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spray WorkDo</title>
+  <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">-->
+  <link rel="stylesheet" href="Style.css"> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+   <!-- Top Bar -->
+  <div class="top-bar">
+    <div>Monday - Friday &nbsp; 8:00 AM - 9:00 PM</div>
+    <div class="lang-currency">
+      <select>
+        <option>English</option>
+        <option>Spanish</option>
+      </select>
+      <select>
+        <option>USD</option>
+        <option>EUR</option>
+      </select>
+      <div class="links">
+        <a href="Faqs.html">Faq</a>
+        <a href="AboutUs.html">About Us</a>
+      </div>
+    </div>
+  </div>
+
+ <!-- Navbar -->
+<div class="navbar">
+  
+
+      
+   <a href="Index.html" class="heading"> <h1>Sprays  </h1></a>
+  <div class="navbar-left">
+
+    <!-- Dropdown with Mega Menu -->
+    <div class="dropdown">
+      <a> All Categories <i class="fas fa-chevron-down"></i></a>
+      <div class="mega-menu">
+        <div class="mega-column">
+          <h4>Universal Fragrances</h4>
+          <a href="Cassili.html">Cassili Eau De Parfum</a>
+          <a href="Delina La.html">Delina La Rosee Eau De Parfum</a>
+          <a href="Delina.html">Delina Eau De Parfum</a>
+          <a href="Pegasus.html">Pegasus Eau De Parfum</a>
+          <a href="Oriana.html">Oriana Eau De Parfum</a>
+        </div>
+        <div class="mega-column">
+          <h4>Signature Perfumes</h4>
+          <a href="Althair.html">Althair Eau De Parfum</a>
+          <a href="Carlisle.html">Carlisle Eau De Parfum</a>
+          <a href="Greenley.html">Greenley Eau De Parfum</a>
+          <a href="Herod.html">Herod Eau De Parfum</a>
+        </div>
+        <div class="mega-column">
+          <h4>Unisex Perfume</h4>
+          <a href="Air.html">Cologne Arabic Air</a>
+          <a href="Rose.html">Cologne Gripped Rose</a>
+          <a href="Sea.html">Cologne Sapphire Sea</a>
+          <a href="Races.html">Cologne To The Races</a>
+        </div>
+        <div class="collection-item">
+          <img src="images/all spray 1.webp" alt="Signature Perfumes">
+        </div>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="#">Pages <i class="fas fa-chevron-down"></i></a>
+      <ul class="dropdown-menu">
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="AboutUs.html">About Us</a></li>
+        <li><a href="Faqs.html">FAQs</a></li>
+        <li><a href="Privacy.html">Privacy Policy</a></li>
+        <li><a href="Shipping.html">Shipping & Policy</a></li>
+        <li><a href="Terms.html">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <div class="dropdown">
+      <a href="#">Collections <i class="fas fa-chevron-down"></i></a>
+      <div class="collections-menu">
+        <div class="collection-item">
+          <a href="Signature.html"><img src="images/spray 1.jpg" alt="Signature Perfumes"></a>
+          <a href="Signature.html"><span>Signature Perfumes</span></a>
+        </div>
+        <div class="collection-item">
+          <a href="Unisex.html"><img src="images/spray 2.webp" alt="Unisex Perfume"></a>
+          <a href="Unisex.html"><span>Unisex Perfume</span></a>
+        </div>
+        <div class="collection-item">
+          <a href="Men's.html"><img src="images/spray 3.webp" alt="Men’s Fragrances"></a>
+          <a href="Men's.html"><span>Men’s Fragrances</span></a>
+        </div>
+        <div class="collection-item">
+          <a href="Universal.html"><img src="images/spray 4.webp" alt="Universal Fragrances"></a>
+          <a href="Universal.html"><span>Universal Fragrances</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="#">Blog <i class="fas fa-chevron-down"></i></a>
+      <ul class="dropdown-menu">
+        <li><a href="Blog.html">Blog Page</a></li>
+        <li><a href="Article.html">Article Page</a></li>
+      </ul>
+    </div>
+    <div class="navbar-left">
+          <div class="dropdown-3">
+    <a href="AboutUs.html">AboutUs</a>
+    <a href="Faqs.html">Faqs</a>
+    </div>
+    </div>
+
+  </div>
+
+  <div class="navbar-right">
+    <!-- ✅ User Dropdown -->
+    <div class="user-dropdown-container">
+      <button class="user-dropdown-toggle" id="userDropdownBtn">
+        <i class="fa-solid fa-user"></i>
+      </button>
+      <div class="user-dropdown-menu" id="userDropdownMenu">
+        <a href="Login.html">Log in</a>
+        <a href="Register.html">Create Account</a>
+        <a href="Wishlist.html">Wishlist</a>
+        <a href="Compare.html">Compare</a>
+      </div>
+    </div>
+
+    <div class="cart">🛒 <span>$0.00</span></div>
+      <!-- Hamburger (only visible on mobile) -->
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+  </div>
+</div>
+ <!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">Spray</span>
+    <h1 class="hero-title">The World of Spray <br> Techniques</h1>
+    <p class="hero-text">
+      The art of spray painting encapsulates an explosion of colors and creativity. 
+      With a swift movement, aerosol cans release a fine mist that transforms 
+      ordinary surfaces into vibrant masterpieces.
+    </p>
+    <div class="hero-buttons">
+      <a href="#" class="btn black-btn">Check More Products</a>
+      <a href="#" class="btn play-btn">▶ play video</a>
+    </div>
+  </div>
+
+  <!-- Right side product card -->
+  <div class="hero-product">
+    <div class="discount">20%</div>
+    <img src="images/hero 1.1.webp" alt="Perfume" class="product-img">
+    <h4 class="brand">Rihanna</h4>
+    <h3 class="product-name">Pegasus Eau De Parfum</h3>
+    <label for="weight">Weight:</label>
+    <select id="weight">
+      <option>60ml</option>
+      <option>100ml</option>
+    </select>
+    <p class="price">$20.00 <span class="old-price">$25.00</span></p>
+    <button class="btn black-btn">Add to Cart</button>
+
+    <!-- Slider indicators BESIDE product -->
+    <div class="hero-indicators">
+      <span data-index="0" class="active">1</span>
+      <span data-index="1">2</span>
+      <span data-index="2">3</span>
+    </div>
+  </div>
+</section>
+<!-- Science Section -->
+<section class="science">
+  <!-- Left Side Half Spray -->
+  <div class="science-left-img">
+    <img src="images/science 1.webp" alt="Half Spray Bottle">
+  </div>
+
+  <!-- Center Content -->
+  <div class="science-center">
+    <span class="tag">Spray</span>
+    <h2 class="science-title">The Science Behind <br> Spray Dynamics</h2>
+    <p class="science-text">
+      In agriculture, the use of spraying technology revolutionizes crop management. 
+      Farmers employ specialized equipment to disperse pesticides, fertilizers, 
+      or herbicides across fields.
+    </p>
+    <div class="science-buttons">
+      <a href="#" class="btn black-btn">Unisex Scent</a>
+      <a href="#" class="btn black-btn">Diamond Scent</a>
+    </div>
+  </div>
+
+  <!-- Right Spray Bottle with Overlay -->
+  <div class="science-right">
+    <div class="science-img-wrapper">
+      <img src="images/science 2.webp" alt="Spray Bottle" class="main-img">
+      <!-- <img src="images/spray-overlay.png" alt="Overlay Image" class="overlay-img"> -->
+    </div>
+    <p class="science-description">
+      This precise application method ensures targeted coverage, safeguarding crops 
+      from pests, promoting growth, and maximizing yields.
+    </p>
+    <a href="#" class="show-more">Show More</a>
+  </div>
+</section>
+  <!-- Products Slider Section -->
+  <section class="products-slider">
+    <h2 class="products-title">Transforming Surfaces with Spray Mastery</h2>
+    <div class="slider-container">
+      <!-- Previous Button -->
+      <button class="slider-btn prev">&#10094;</button>
+
+      <!-- Slider Track -->
+      <div class="slider-track">
+
+        <!-- Product Card 1 -->
+        <div class="product-card">
+          <div class="product-badge new">New</div>
+          <img src="images/Product 1.webp" alt="Carlisle Eau De Parfum">
+          <h4>Rihanna</h4>
+          <h3>Carlisle Eau De Parfum</h3>
+          <label>Weight:
+            <select>
+              <option>60ml</option>
+              <option>80ml</option>
+            </select>
+          </label>
+          <p class="price">$25.00</p>
+          <button class="btn-cart">Add to Cart 🛒</button>
+        </div>
+
+        <!-- Product Card 2 -->
+        <div class="product-card">
+          <div class="product-badge discount">20%</div>
+          <img src="images/Product 2.webp" alt="Althair Eau De Parfum">
+          <h4>Rihanna</h4>
+          <h3>Althair Eau De Parfum</h3>
+          <label>Weight:
+            <select>
+              <option>75ml</option>
+            </select>
+          </label>
+          <p class="price"><span class="new-price">$20.00</span> <span class="old-price">$25.00</span></p>
+          <button class="btn-cart">Add to Cart 🛒</button>
+        </div>
+
+        <!-- Product Card 3 -->
+        <div class="product-card">
+          <div class="product-badge discount">20%</div>
+          <img src="images/Product 3.webp" alt="Perfume 3">
+          <h4>Rihanna</h4>
+          <h3>Althair Eau De Parfum</h3>
+          <label>Weight:
+            <select>
+              <option>75ml</option>
+            </select>
+          </label>
+          <p class="price"><span class="new-price">$20.00</span> <span class="old-price">$25.00</span></p>
+          <button class="btn-cart">Add to Cart 🛒</button>
+        </div>
+
+        <!-- Product Card 4 -->
+        <div class="product-card">
+          <div class="product-badge discount">20%</div>
+          <img src="images/Product 4.webp" alt="Perfume 4">
+          <h4>Rihanna</h4>
+          <h3>Althair Eau De Parfum</h3>
+          <label>Weight:
+            <select>
+              <option>75ml</option>
+            </select>
+          </label>
+          <p class="price"><span class="new-price">$20.00</span> <span class="old-price">$25.00</span></p>
+          <button class="btn-cart">Add to Cart 🛒</button>
+        </div>
+
+        <!-- Product Card 5 -->
+        <div class="product-card">
+          <div class="product-badge discount">20%</div>
+          <img src="images/Product 3.webp" alt="Perfume 5">
+          <h4>Rihanna</h4>
+          <h3>Althair Eau De Parfum</h3>
+          <label>Weight:
+            <select>
+              <option>75ml</option>
+            </select>
+          </label>
+          <p class="price"><span class="new-price">$20.00</span> <span class="old-price">$25.00</span></p>
+          <button class="btn-cart">Add to Cart 🛒</button>
+        </div>
+
+        <!-- Product Card 6 -->
+        <div class="product-card">
+          <div class="product-badge discount">20%</div>
+          <img src="images/science 2.webp" alt="Perfume 6">
+          <h4>Rihanna</h4>
+          <h3>Althair Eau De Parfum</h3>
+          <label>Weight:
+            <select>
+              <option>75ml</option>
+            </select>
+          </label>
+          <p class="price"><span class="new-price">$20.00</span> <span class="old-price">$25.00</span></p>
+          <button class="btn-cart">Add to Cart 🛒</button>
+        </div>
+
+      </div>
+
+      <!-- Next Button -->
+      <button class="slider-btn next">&#10095;</button>
+    </div>
+  </section>
+  <!-- Math Section -->
+<section class="math">
+  <div class="math-overlay">
+    <p class="math-subtitle">Sprays</p>
+    <h2 class="math-title">The Science and Art of Sprays</h2>
+    <p class="math-text">
+      Sprays, in their essence, are a versatile form of dispersing liquid, gas, or fine particles in the atmosphere or onto a surface.
+    </p>
+    <button class="play-btn">▶ play video</button>
+  </div>
+</section>
+<!-- Versatility Section -->
+<section class="versatility">
+  <div class="versatility-header">
+    <h2><strong>Exploring the</strong><br>Versatility of Sprays</h2>
+    <div class="versatility-filters">
+      <button class="filter active">Fragrances</button>
+      <button class="filter">Unisex Perfume</button>
+      <button class="filter">Solid Perfume</button>
+    </div>
+  </div>
+
+  <div class="versatility-products">
+    <!-- Product Card 1 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="images/Versatility 1.webp" alt="Valaya Eau De Parfum">
+        <span class="badge">20%</span>
+        <span class="wishlist">♡</span>
+      </div>
+      <div class="product-info">
+        <p class="brand">Swiss</p>
+        <h3>Valaya Eau De Parfum</h3>
+        <label>Weight:</label>
+        <select>
+          <option>60ml</option>
+          <option>90ml</option>
+          <option>120ml</option>
+        </select>
+        <div class="stars">☆☆☆☆☆</div>
+        <div class="price">$20.00 <span class="old-price">$25.00</span></div>
+        <button class="cart-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product Card 2 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="images/Versatility 2.webp" alt="Oriana Eau De Parfum">
+        <span class="badge">20%</span>
+        <span class="wishlist">♡</span>
+      </div>
+      <div class="product-info">
+        <p class="brand">Swiss</p>
+        <h3>Oriana Eau De Parfum</h3>
+        <label>Weight:</label>
+        <select>
+          <option>60ml</option>
+          <option selected>90ml</option>
+          <option>120ml</option>
+        </select>
+        <div class="stars">☆☆☆☆☆</div>
+        <div class="price">$20.00 <span class="old-price">$25.00</span></div>
+        <button class="cart-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product Card 3 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="images/Versatility 3.webp" alt="Delina La Rosee Eau De Parfum">
+        <span class="badge">20%</span>
+        <span class="wishlist">♡</span>
+      </div>
+      <div class="product-info">
+        <p class="brand">Swiss</p>
+        <h3>Delina La Rosee Eau De Parfum</h3>
+        <label>Weight:</label>
+        <select>
+          <option selected>60ml</option>
+          <option>90ml</option>
+          <option>120ml</option>
+        </select>
+        <div class="stars">★★★☆☆</div>
+        <div class="price">$20.00 <span class="old-price">$25.00</span></div>
+        <button class="cart-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product Card 4 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="images/Versatility 4.webp" alt="Delina Eau De Parfum">
+        <span class="badge">20%</span>
+        <span class="wishlist">♡</span>
+        <span class="countdown">316 : 13 : 13 : 21</span>
+      </div>
+      <div class="product-info">
+        <p class="brand">Swiss</p>
+        <h3>Delina Eau De Parfum</h3>
+        <label>Weight:</label>
+        <select>
+          <option>60ml</option>
+          <option selected>90ml</option>
+        </select>
+        <div class="stars">☆☆☆☆☆</div>
+        <div class="price">$20.00 <span class="old-price">$25.00</span></div>
+        <button class="cart-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- New Section (Unisex, Men, Trending) -->
+<section class="product-category">
+  <div class="category-card" style="background-image: url('images/card 1.webp');">
+    <h3>Unisex</h3>
+    <p>On an everyday level, household products such as air fresheners, cleaners, and personal care items often utilize spray...</p>
+    <a href="#" class="btn">Check More Products →</a>
+  </div>
+
+  <div class="category-card" style="background-image: url('images/card 2.jpg');">
+    <h3>Men</h3>
+    <p>In agriculture, sprays are used to apply fertilizers, pesticides, and herbicides to crops, ensuring...</p>
+    <a href="#" class="btn">Check More Products →</a>
+  </div>
+
+  <div class="category-card" style="background-image: url('images/card 3.jpg');">
+    <h3>Trending</h3>
+    <p>Additionally, in the manufacturing sector, sprays are integral to cooling systems, lubrication...</p>
+    <a href="#" class="btn">Check More Products →</a>
+  </div>
+</section>
+<!-- Unique Perfumes Section -->
+<section class="unique-perfumes">
+  <div class="text-content">
+    <h2>Unique perfumes for women and men</h2>
+    <p>
+      The applications of sprays span a wide spectrum, catering to industrial, 
+      artistic, medicinal, and everyday needs.
+    </p>
+    <div class="buttons">
+      <button class="btn-outline">Unisex</button>
+      <button class="btn-outline">Men</button>
+    </div>
+    <a href="#" class="btn-black">Check More Products →</a>
+  </div>
+
+  <div class="products">
+    <!-- Product 1 -->
+    <div class="product-card">
+      <div class="img-box">
+        <img src="images/Product 4.webp" alt="Valaya Eau De Parfum">
+      </div>
+      <p class="brand">Swiss</p>
+      <h3>Valaya Eau De Parfum</h3>
+      <label>Weight:</label>
+      <select>
+        <option>60ml</option>
+        <option>90ml</option>
+      </select>
+      <div class="stars">☆☆☆☆☆</div>
+      <p class="price">$20.00</p>
+      <button class="btn-cart">Add to Cart</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <span class="discount">20%</span>
+      <div class="img-box">
+        <img src="images/Versatility 2.webp" alt="Oriana Eau De Parfum">
+      </div>
+      <p class="brand">Swiss</p>
+      <h3>Oriana Eau De Parfum</h3>
+      <label>Weight:</label><select>
+        <option>60ml</option>
+        <option selected>90ml</option>
+      </select>
+      <div class="stars">☆☆☆☆☆</div>
+      <p class="price">$20.00 <span class="old-price">$25.00</span></p>
+      <button class="btn-cart">Add to Cart</button>
+    </div>
+  </div>
+</section>
+<!-- Power & Atomization Section -->
+<section class="power-atomization">
+  <div class="content-box left">
+    <h2>Power, and Practicality <br><span>Manufacturing Processes</span></h2>
+    <p>
+      Sprays, in their multifaceted forms, represent a diverse range of 
+      applications across industries, sciences, arts, and daily life.
+    </p>
+    <a href="#" class="btn-black">Check More Products 🛒</a>
+  </div>
+
+  <div class="image-box">
+    <img src="images/Perfume.webp" alt="Perfume Bottle">
+    <!-- Left arrow -->
+    <span class="arrow arrow-left"></span>
+    <!-- Right arrow -->
+    <span class="arrow arrow-right"></span>
+  </div>
+
+  <div class="content-box right">
+    <h2>The Artistry of Atomization <br><span>Diving into Spray</span></h2>
+    <p>
+      The Artistry of Atomization: Diving into Spray Techniques
+    </p>
+    <a href="#" class="btn-black">Check More Products 🛒</a>
+  </div>
+</section>
+<!-- Newsletter Section -->
+<section class="newsletter">
+  <div class="newsletter-content">
+    <h2>Subscribe newsletter and <br><span>get -20% off</span></h2>
+    <p>
+      Sprays play a crucial role in manufacturing, from cooling systems in industrial machinery 
+      to lubrication processes and the creation of various products.
+    </p>
+
+    <form class="newsletter-form">
+      <input type="email" placeholder="Enter email address..." required>
+      <button type="submit">→</button>
+    </form>
+  </div>
+</section>
+
+<!-- Revolutionizing Innovation -->
+<section class="articles-carousel">
+  <h2>Revolutionizing Innovation and Practicality</h2>
+  <p class="articles-sub">
+    From creating backgrounds in mixed media artworks to achieving unique patterns in abstract paintings,
+    sprays offer a modern twist to artistic expression.
+  </p>
+
+  <div class="carousel-wrap">
+    <button class="carousel-btn prev" aria-label="Previous">‹</button>
+
+    <div class="carousel-viewport">
+      <div class="carousel-track">
+        <!-- ORIGINAL SLIDES: add/change content as needed -->
+        <article class="card">
+          <img src="images/Article 4.webp" alt="Perfume 1">
+          <div class="card-content">
+            <span class="tag">Article</span>
+            <h3>Sentimental Surprises</h3>
+            <p>Aromatic microcapsule slowly releases a subtle fragrance, removing odor, relieving stress, and offering emotional stability and...</p>
+            <div class="card-footer">
+              <a href="Article.html" class="read-more">Read More →</a>
+              <time>November 16, 2023</time>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/Article 5.webp" alt="Perfume 2">
+          <div class="card-content">
+            <span class="tag">Article</span>
+            <h3>The Scent Scribe</h3>
+            <p>Thermal resistance: If high temperature needs to be applied, less than 10 minutes at 230°C is recommended. A prolonged...</p>
+            <div class="card-footer">
+              <a href="Article.html" class="read-more">Read More →</a>
+              <time>November 16, 2023</time>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/Article 1.webp" alt="Perfume 3">
+          <div class="card-content">
+            <span class="tag">Article</span>
+            <h3>The Scented Haven</h3>
+            <p>Our raw materials derived from nature delivered to us with love by the farmers and the distillers. And since we take a lot from them, we...</p>
+            <div class="card-footer">
+              <a href="Article.html" class="read-more">Read More →</a>
+              <time>November 16, 2023</time>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/Article 2.webp" alt="Perfume 3">
+          <div class="card-content">
+            <span class="tag">Article</span>
+            <h3>The Scented Haven</h3>
+            <p>Our raw materials derived from nature delivered to us with love by the farmers and the distillers. And since we take a lot from them, we...</p>
+            <div class="card-footer">
+              <a href="Article.html" class="read-more">Read More →</a>
+              <time>November 16, 2023</time>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/Article 3.webp" alt="Perfume 4">
+          <div class="card-content">
+            <span class="tag">Article</span>
+            <h3>Aromatics Anonymous</h3>
+            <p>We understand that fragrances are subjective. So break the seal, open the cap, and try the perfume. If you do not absolutely love it, we will...</p>
+            <div class="card-footer">
+              <a href="Article.html" class="read-more">Read More →</a>
+              <time>November 16, 2023</time>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  <button class="carousel-btn next" aria-label="Next">›</button>
+  </div>
+</section>
+
+<!-- Testimonial Section -->
+<section class="testimonials">
+  <h2>Testimonials</h2>
+  <div class="testimonials-wrapper">
+
+    <!-- Testimonial 1 -->
+    <div class="testimonial-card">
+      <img src="images/all spray 1.webp" alt="Perfume bottle">
+      <div class="testimonial-content">
+        <h3>Excellent!</h3>
+        <p>
+          from cooling systems in industrial machinery to lubrication processes and 
+          the creation of various products. They are integral in the production of items 
+          ranging from...
+        </p>
+        <p><strong>Isabel Hanson, SEO Manger</strong></p>
+        <span class="rating">5 4.5 / 5.0</span>
+      </div>
+    </div>
+
+    <!-- Testimonial 2 -->
+    <div class="testimonial-card">
+      <img src="images/perfume 2.avif" alt="Perfume bottle">
+      <div class="testimonial-content">
+        <h3>Great Products !!</h3>
+        <p>
+          Sprays also facilitate cooling systems in industries dealing with high-temperature 
+          processes, effectively dissipating heat through atomized droplets.
+        </p>
+        <p><strong>Ewan Sharpe, Developer</strong></p>
+        <span class="rating">★★★★★ 4.5 / 5.0</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+
+      <!-- Left side -->
+      <div class="footer-col">
+        <h2>Sprays</h2>
+        <p>
+          Precision sprayers ensure targeted application, minimizing environmental impact 
+          while maximizing crop yield and health. Furthermore, irrigation systems utilize 
+          sprays to distribute water efficiently.
+        </p>
+        <p class="copyright">© 2025, Sprays WorkDo, Powered by WorkDo.io</p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="footer-col">
+        <h3>Navigation :</h3>
+        <ul>
+          <li><a href="Index.html">Home</a></li>
+          <li><a href="#">Catalog</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- About us -->
+      <div class="footer-col">
+        <h3>About us:</h3>
+        <ul>
+          <li><a href="Contact.html">Contact</a></li>
+          <li><a href="AboutUs.html">About us</a></li>
+          <li><a href="Faqs.html">Faqs</a></li>
+          <li><a href="Privacy.html">Privacy Policy</a></li>
+          <li><a href="Shipping.html">Shipping & Policy</a></li>
+          <li><a href="Terms.html">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- Social & Payments -->
+      <div class="footer-col social-col">
+        <h3>Share:</h3>
+        <div class="social-icons">
+          <a href="#"><img src="images/play.png" alt="YouTube"></a>
+          <a href="#"><img src="images/instagram.png" alt="Instagram"></a>
+          <a href="#"><img src="images/messanger.png" alt="Messenger"></a>
+          <a href="#"><img src="images/twitter.png" alt="X"></a>
+        </div>
+        <div class="payment-icons">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg" alt="Amex">
+        </div>
+      </div>
+
+    </div>
+  </footer>
+<script src="script.js"></script>
+</body>
+</html>

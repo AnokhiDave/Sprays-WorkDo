@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Compare Products</title>
+   <link rel="stylesheet" href="Style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --black:#070707;
+      --muted:#9a9a9a;
+      --max-width:1080px;
+    }
+    body{
+      margin:0;
+      font-family: 'Nunito', system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial;
+      background:#f8f8f8;
+      color:#111;
+      line-height:1.6;
+    }
+
+    /* Header */
+    .wish-hero{
+      background:var(--black);
+      color:#fff;
+      padding:48px 24px;
+    }
+    .wish-hero .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+    .wish-hero h1{
+      margin:0;
+      font-size:44px;
+      font-weight:900;
+    }
+    .wish-hero p{
+      margin:8px 0 0 0;
+      max-width:680px;
+      color:white;
+      font-size:15px;
+    }
+
+    /* Main content */
+    main{
+      max-width:var(--max-width);
+      margin:48px auto;
+      padding:0 24px 96px 24px;
+      text-align:center;
+    }
+    h2{
+      font-size:28px;
+      font-weight:900;
+      margin-bottom:24px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-bottom:24px;
+    }
+    table th, table td{
+      padding:14px;
+      border:1px solid #e0e0e0;
+      font-size:14px;
+    }
+    table th{
+      background:#eee;
+      font-weight:700;
+      text-align:center;
+    }
+    table td{text-align:center;}
+
+    .btn-clear{
+      background:#000;
+      color:#fff;
+      font-size:14px;
+      font-weight:700;
+      padding:10px 28px;
+      border:none;
+      border-radius:28px;
+      cursor:pointer;
+      transition:all 0.2s ease;
+    }
+    .btn-clear:hover{background:#333;}
+
+    /* Small screens */
+    @media (max-width:640px){
+      .hero{padding:36px 18px}
+      .hero h1{font-size:34px}
+      h2{font-size:22px}
+      table th, table td{font-size:12px;padding:10px}
+    }
+  </style>
+</head>
+<body>
+      <!-- Header -->
+  <div class="top-bar">
+    <div style="color: white;">Monday - Friday &nbsp; 8:00 AM - 9:00 PM</div>
+    <div class="lang-currency">
+      <select>
+        <option>English</option>
+        <option>Spanish</option>
+      </select>
+      <select>
+        <option>USD</option>
+        <option>EUR</option>
+      </select>
+      <div class="links">
+        <a href="Faqs.html">Faq</a>
+        <a href="AboutUs.html">About Us</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <div class="navbar-left">
+      <a href="Index.html"><h1>Sprays |</h1></a>
+
+      <div class="dropdown">
+        <a href="#">All Categories <i class="fas fa-chevron-down"></i></a>
+        <div class="mega-menu" style="top: 170%">
+          <div class="mega-column">
+            <h4>Universal Fragrances</h4>
+            <a href="Cassili.html">Cassili Eau De Parfum</a>
+            <a href="Delina La.html">Delina La Rosee</a>
+            <a href="Delina.html">Delina Eau De Parfum</a>
+            <a href="Pegasus.html">Pegasus Eau De Parfum</a>
+            <a href="Oriana.html">Oriana Eau De Parfum</a>
+          </div>
+          <div class="mega-column">
+            <h4>Signature Perfumes</h4>
+            <a href="Althair.html">Althair Eau De Parfum</a>
+            <a href="Carlisle.html">Carlisle Eau De Parfum</a>
+            <a href="Greenley.html">Greenley Eau De Parfum</a>
+            <a href="Herod.html">Herod Eau De Parfum</a>
+          </div>
+          <div class="mega-column">
+            <h4>Unisex Perfume</h4>
+            <a href="Air.html">Cologne Arabic Air</a>
+            <a href="Rose.html">Cologne Gripped Rose</a>
+            <a href="Sea.html">Cologne Sapphire Sea</a>
+            <a href="Races.html">Cologne To The Races</a>
+          </div>
+          <div class="collection-item">
+            <img src="images/all spray 1.webp" alt="Signature Perfumes">
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <a href="#">Pages <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu" style="top: 170%">
+          <li><a href="Contact.html">Contact</a></li>
+          <li><a href="AboutUs.html">About Us</a></li>
+          <li><a href="Faqs.html">FAQs</a></li>
+          <li><a href="Privacy.html">Privacy Policy</a></li>
+          <li><a href="Shipping.html">Shipping & Policy</a></li>
+          <li><a href="Terms.html">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="dropdown">
+        <a href="#">Collections <i class="fas fa-chevron-down"></i></a>
+        <div class="collections-menu" style="top: 170%">
+          <div class="collection-item">
+            <a href="Signature.html"><img src="images/spray 1.jpg" alt="Signature Perfumes"></a>
+            <a href="Signature.html"><span>Signature Perfumes</span></a>
+          </div>
+          <div class="collection-item">
+            <a href="Unisex.html"><img src="images/spray 2.webp" alt="Unisex Perfume"></a>
+            <a href="Unisex.html"><span>Unisex Perfume</span></a>
+          </div>
+          <div class="collection-item">
+            <a href="Men's.html"><img src="images/spray 3.webp" alt="Men’s Fragrances"></a>
+            <a href="Men's.html"><span>Men’s Fragrances</span></a>
+          </div>
+          <div class="collection-item">
+            <a href="Universal.html"><img src="images/spray 4.webp" alt="Universal Fragrances"></a>
+            <a href="Universal.html"><span>Universal Fragrances</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <a href="#">Blog <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu" style="top: 170%">
+          <li><a href="Blog.html">Blog Page</a></li>
+          <li><a href="Article.html">Article Page</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <div class="user-dropdown-container" id="userDropdown">
+        <button class="user-dropdown-toggle">
+          <i class="fa-solid fa-user"></i>
+        </button>
+        <div class="user-dropdown-menu">
+          <a href="Login.html">Log in</a>
+          <a href="Register.html">Create Account</a>
+          <a href="Wishlist.html">Wishlist</a>
+          <a href="Compare.html">Compare</a>
+        </div>
+      </div>
+      <div class="cart">🛒 <span>$0.00</span></div>
+    </div>
+  </div>
+
+  <header class="wish-hero" role="banner">
+    <div class="container">
+      <h1>Wishlist</h1>
+      <p>There are significant differences between the EU data protection and US data privacy laws. These standards must be met not only by businesses operating in the EU but also by any organization that transfers personal information collected concerning citizens of the EU.</p>
+    </div>
+  </header>
+
+  <main>
+    <h2>Wishlist(0)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Details</th>
+          <th>Cart Button</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+
+    </table>
+    <button class="btn-clear" onclick="clearCompare()">Clear All</button>
+  </main>
+<!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h2>Sprays</h2>
+        <p>
+          Precision sprayers ensure targeted application, minimizing environmental impact 
+          while maximizing crop yield and health.
+        </p>
+        <p class="copyright">© 2025, Sprays WorkDo, Powered by WorkDo.io</p>
+      </div>
+      <div class="footer-col">
+        <h3>Navigation :</h3>
+        <ul>
+          <li><a href="Index.html">Home</a></li>
+          <li><a href="#">Catalog</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>About us:</h3>
+        <ul>
+          <li><a href="Contact.html">Contact</a></li>
+          <li><a href="AboutUs.html">About us</a></li>
+          <li><a href="Faqs.html">Faqs</a></li>
+          <li><a href="Privacy.html">Privacy Policy</a></li>
+          <li><a href="Shipping.html">Shipping & Policy</a></li>
+          <li><a href="Terms.html">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col social-col">
+        <h3>Share:</h3>
+        <div class="social-icons">
+          <a href="#"><img src="images/play.png" alt="YouTube"></a>
+          <a href="#"><img src="images/instagram.png" alt="Instagram"></a>
+          <a href="#"><img src="images/messanger.png" alt="Messenger"></a>
+          <a href="#"><img src="images/twitter.png" alt="Twitter"></a>
+        </div>
+        <div class="payment-icons">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg" alt="Amex">
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    function clearCompare(){
+      const tbody=document.getElementById('compare-body');
+      tbody.innerHTML='<tr><td colspan="4">No products added for comparison.</td></tr>';
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+  // Select all dropdown <a> links
+  const dropdownToggles = document.querySelectorAll(".dropdown > a");
+
+  dropdownToggles.forEach(toggle => {
+    const parent = toggle.parentElement;
+    const menu = parent.querySelector(".mega-menu, .dropdown-menu, .collections-menu");
+
+    if (menu) {
+      toggle.addEventListener("click", (e) => {
+        e.preventDefault(); // stop link navigation
+        e.stopPropagation(); // stop bubbling
+
+        const isOpen = menu.style.display === "block" || 
+                       menu.style.display === "flex" || 
+                       menu.style.display === "grid";
+
+        // Close all other dropdowns
+        document.querySelectorAll(".mega-menu, .dropdown-menu, .collections-menu").forEach(m => {
+          m.style.display = "none";
+          m.style.opacity = "0";
+          m.style.transform = "translateY(10px)";
+        });
+
+        // Toggle this one
+        if (!isOpen) {
+          if (menu.classList.contains("collections-menu")) {
+            menu.style.display = "grid";
+          } else if (menu.classList.contains("mega-menu")) {
+            menu.style.display = "flex";
+          } else {
+            menu.style.display = "block";
+          }
+
+          // 👇 make it visible
+          menu.style.opacity = "1";
+          menu.style.transform = "translateY(0)";
+        } else {
+          // 👇 hide it again
+          menu.style.display = "none";
+          menu.style.opacity = "0";
+          menu.style.transform = "translateY(10px)";
+        }
+      });
+
+      // 👇 Close menu when mouse leaves it
+      menu.addEventListener("mouseleave", () => {
+        menu.style.display = "none";
+        menu.style.opacity = "0";
+        menu.style.transform = "translateY(10px)";
+      });
+    }
+  });
+
+  // Close menus when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".dropdown")) {
+      document.querySelectorAll(".mega-menu, .dropdown-menu, .collections-menu").forEach(menu => {
+        menu.style.display = "none";
+        menu.style.opacity = "0";
+        menu.style.transform = "translateY(10px)";
+      });
+    }
+  });
+});
+
+
+  // USER DROPDOWN TOGGLE
+  document.addEventListener("DOMContentLoaded", function () {
+    const userBtn = document.querySelector(".user-dropdown-toggle");
+    const userMenu = document.querySelector(".user-dropdown-menu");
+    const userContainer = document.querySelector(".user-dropdown-container");
+
+    userBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      userMenu.style.display =
+        userMenu.style.display === "block" ? "none" : "block";
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!userContainer.contains(e.target)) {
+        userMenu.style.display = "none";
+      }
+    });
+  });
+
+  </script>
+</body>
+</html>

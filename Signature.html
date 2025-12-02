@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal Fragrances</title>
+  <link rel="stylesheet" href="Style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #000;
+    }
+
+    /* Top Black Bar */
+    .back-home {
+      display: flex;
+      align-items: center;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .back-home a {
+      text-decoration: none;
+      color: white;
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+      font-size: 17px;
+      margin-bottom: -5px;
+      margin-left: 100px;
+    }
+
+    .back-home a:hover {
+      text-decoration: underline;
+    }
+    /* Title Section */
+    .title-section {
+      background: #000;
+      color: #fff;
+      text-align: center;
+      padding: 90px 0;
+    }
+    .title-section h1 {
+      margin: 0;
+      font-size: 45px;
+      font-weight: bold;
+      margin-right: 700px;
+    }
+
+    /* Breadcrumb + Sort */
+    .breadcrumb-sort {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      font-size: 17px;
+      border-bottom: 1px solid black;
+    }
+    .breadcrumb-sort select {
+      padding: 5px;
+      border: 1px solid #000;
+      border-radius: 4px;
+      font-size: 17px;
+    }
+
+    /* Layout */
+    .container {
+      display: flex;
+      margin: 20px 40px;
+    }
+
+    /* Sidebar Filters */
+    .sidebar {
+      width: 220px;
+      font-size: 15px;
+      padding-right: 40px;
+      border-right: 1px solid black; /* vertical line */
+    }
+    .filter-group {
+      border-bottom: 1px solid black;
+      padding: 35px 0;
+      width: 260px;
+    }
+    .filter-group:last-child {
+      border-bottom: none;
+    }
+    .filter-group h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      text-transform: uppercase;
+    }
+    .filter-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 15px;
+    margin-top: 15px;
+    color: black;
+    }
+    .filter-group input[type="number"] {
+      width: 39%;
+      padding: 5px;
+      border: 1px solid #000;
+      border-radius: 4px;
+      font-size: 15px;
+      margin-right: 2%;
+    }
+
+    /* Products Grid */
+    .products {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 21px;
+      padding-left: 20px;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 33px;
+      font-weight: bold;
+      margin: 40px 40px 20px;
+      margin-top: 80px;
+    }
+
+    /* Product Card */
+    .product-card {
+      border: 1px solid #000;
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+      position: relative;
+    }
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+    .badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: #000;
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 6px;
+      border-radius: 4px;
+    }
+    .badge.new {
+      background: green;
+    }
+    .countdown-bar {
+      background: #000;
+      color: #fff;
+      font-size: 12px;
+      text-align: center;
+      padding: 3px 0;
+      border-radius: 4px;
+      margin-bottom: 0px;
+    }
+    .product-card h4 {
+      margin: 8px 0 4px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .product-card p {
+      margin: 5px 0;
+      font-size: 13px;
+    }
+    .old-price {
+      text-decoration: line-through;
+      color: #777;
+      font-size: 12px;
+      margin-left: 5px;
+    }
+    .stars {
+      color: darkslategray;
+      font-size: 16px;
+      margin: 5px 0;
+    }
+    .product-card select {
+      width: 100%;
+      padding: 5px;
+      margin: 8px 0;
+      border: 1px solid #000;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 8px;
+      background: #000;
+      color: #fff;
+      border-radius: 20px;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+     <!-- Header -->
+  <div class="top-bar">
+    <div style="color: white;">Monday - Friday &nbsp; 8:00 AM - 9:00 PM</div>
+    <div class="lang-currency">
+      <select>
+        <option>English</option>
+        <option>Spanish</option>
+      </select>
+      <select>
+        <option>USD</option>
+        <option>EUR</option>
+      </select>
+      <div class="links">
+        <a href="Faqs.html">Faq</a>
+        <a href="AboutUs.html">About Us</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <div class="navbar-left">
+      <a href="Index.html"><h1>Sprays |</h1></a>
+
+      <div class="dropdown">
+        <a href="#">All Categories <i class="fas fa-chevron-down"></i></a>
+        <div class="mega-menu">
+          <div class="mega-column">
+            <h4>Universal Fragrances</h4>
+            <a href="Cassili.html">Cassili Eau De Parfum</a>
+            <a href="Delina La.html">Delina La Rosee</a>
+            <a href="Delina.html">Delina Eau De Parfum</a>
+            <a href="Pegasus.html">Pegasus Eau De Parfum</a>
+            <a href="Oriana.html">Oriana Eau De Parfum</a>
+          </div>
+          <div class="mega-column">
+            <h4>Signature Perfumes</h4>
+            <a href="Althair.html">Althair Eau De Parfum</a>
+            <a href="Carlisle.html">Carlisle Eau De Parfum</a>
+            <a href="Greenley.html">Greenley Eau De Parfum</a>
+            <a href="Herod.html">Herod Eau De Parfum</a>
+          </div>
+          <div class="mega-column">
+            <h4>Unisex Perfume</h4>
+            <a href="Air.html">Cologne Arabic Air</a>
+            <a href="Rose.html">Cologne Gripped Rose</a>
+            <a href="Sea.html">Cologne Sapphire Sea</a>
+            <a href="Races.html">Cologne To The Races</a>
+          </div>
+          <div class="collection-item">
+            <img src="images/all spray 1.webp" alt="Signature Perfumes">
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <a href="#">Pages <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="Contact.html">Contact</a></li>
+          <li><a href="AboutUs.html">About Us</a></li>
+          <li><a href="Faqs.html">FAQs</a></li>
+          <li><a href="Privacy.html">Privacy Policy</a></li>
+          <li><a href="Shipping.html">Shipping & Policy</a></li>
+          <li><a href="Terms.html">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="dropdown">
+        <a href="#">Collections <i class="fas fa-chevron-down"></i></a>
+        <div class="collections-menu">
+          <div class="collection-item">
+            <a href="Signature.html"><img src="images/spray 1.jpg" alt="Signature Perfumes"></a>
+            <a href="Signature.html"><span>Signature Perfumes</span></a>
+          </div>
+          <div class="collection-item">
+            <a href="Unisex.html"><img src="images/spray 2.webp" alt="Unisex Perfume"></a>
+            <a href="Unisex.html"><span>Unisex Perfume</span></a>
+          </div>
+          <div class="collection-item">
+            <a href="Men's.html"><img src="images/spray 3.webp" alt="Men’s Fragrances"></a>
+            <a href="Men's.html"><span>Men’s Fragrances</span></a>
+          </div>
+          <div class="collection-item">
+            <a href="Universal.html"><img src="images/spray 4.webp" alt="Universal Fragrances"></a>
+            <a href="Universal.html"><span>Universal Fragrances</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <a href="#">Blog <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="Blog.html">Blog Page</a></li>
+          <li><a href="Article.html">Article Page</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <div class="user-dropdown-container" id="userDropdown">
+        <button class="user-dropdown-toggle">
+          <i class="fa-solid fa-user"></i>
+        </button>
+        <div class="user-dropdown-menu">
+          <a href="Login.html">Log in</a>
+          <a href="Register.html">Create Account</a>
+          <a href="Wishlist.html">Wishlist</a>
+          <a href="Compare.html">Compare</a>
+        </div>
+      </div>
+      <div class="cart">🛒 <span>$0.00</span></div>
+    </div>
+  </div>
+
+  <!-- Title -->
+  <div class="title-section">
+    <div class="back-home">
+    <a href="index.html">← Back to Home</a>
+  </div>
+    <h1>Signature Fragrances</h1>
+  </div>
+
+  <!-- Breadcrumb + Sort -->
+  <div class="breadcrumb-sort">
+    <div style="font-weight: 800;">Filters</div>
+    <div style="margin-left: -300px;">Home / Signature Fragrances</div>
+    <div>
+      Sort by: 
+      <select>
+        <option>Best selling</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Layout -->
+  <div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="filter-group">
+        <h3>Availability</h3>
+        <label><input type="checkbox"> In stock (5)</label>
+        <label><input type="checkbox"> Out of stock (1)</label>
+      </div>
+      <div class="filter-group">
+        <h3>Price</h3>
+        <p>The highest price is $20.00</p>
+        <p>Min Price:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Max Price:</p>
+        <input type="number" placeholder="0"> 
+        <input type="number" placeholder="20.00">
+      </div>
+      <div class="filter-group">
+        <h3>More Filters</h3>
+        <label><input type="checkbox"> Scent (5)</label>
+      </div>
+      <div class="filter-group">
+        <h3>Brand</h3>
+        <label><input type="checkbox"> Swiss</label>
+      </div>
+      <div class="filter-group">
+        <h3>Weight</h3>
+        <label><input type="checkbox"> 50ml (3)</label>
+        <label><input type="checkbox"> 60ml (3)</label>
+        <label><input type="checkbox"> 80ml (2)</label>
+        <label><input type="checkbox"> 90ml (2)</label>
+      </div>
+      <div class="filter-group">
+        <h3>Custom_Label</h3>
+        <label><input type="checkbox"> New (2)</label>
+      </div>
+    </div>
+
+    <!-- Products -->
+    <div class="products">
+      <div class="product-card">
+        <div class="badge">20%</div>
+        <img src="images/Product 4.webp" alt="Valaya Eau De Parfum">
+        <p>Swiss</p>
+        <h4>Valaya Eau De Parfum</h4>
+        <p>Weight: <select><option>60ml</option></select></p>
+        <div class="stars">★★★★★</div>
+        <p>$20.00 <span class="old-price">$25.00</span></p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <div class="badge">20%</div>
+        <img src="images/Product 1.webp" alt="Oriana Eau De Parfum">
+        <p>Swiss</p>
+        <h4>Oriana Eau De Parfum</h4>
+        <p>Weight: <select><option>90ml</option></select></p>
+        <div class="stars">★★★★★</div>
+        <p>$20.00 <span class="old-price">$25.00</span></p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <div class="badge">20%</div>
+        <img src="images/Product 2.webp" alt="Delina La Rosée Eau">
+        <p>Swiss</p>
+        <h4>Delina La Rosée Eau</h4>
+        <p>Weight: <select><option>60ml</option></select></p>
+        <div class="stars">★★★★☆</div>
+        <p>$20.00 <span class="old-price">$25.00</span></p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <div class="badge">20%</div>
+        <!-- <div class="countdown-bar">309 : 12 : 22 : 41</div> -->
+        <img src="images/Produt 5.webp" alt="Delina Eau De Parfum">
+        <p>Swiss</p>
+        <h4>Delina Eau De Parfum</h4>
+        <p>Weight: <select><option>90ml</option></select></p>
+        <div class="stars">★★★★★</div>
+        <p>$20.00 <span class="old-price">$25.00</span></p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <div class="badge">35%</div>
+        <img src="images/Product 3.webp" alt="Cassili Eau De Parfum">
+        <p>Swiss</p>
+        <h4>Cassili Eau De Parfum</h4>
+        <p>Weight: <select><option>60ml</option></select></p>
+        <div class="stars">★★★★★</div>
+        <p>$20.00</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second Section -->
+  <h2 class="section-title">Transforming Surfaces with Spray Mastery</h2>
+  <div class="products" style="margin: 0 40px 40px;">
+    <div class="product-card">
+      <div class="badge new">New</div>
+      <img src="images/Universal 1.webp" alt="Spray Product 1">
+      <h4>Spray Mastery 01</h4>
+      <p>Weight: <select><option>60ml</option></select></p>
+      <p>$15.00 <span class="old-price">$18.00</span></p>
+      <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <div class="badge">20%</div>
+      <!-- <div class="countdown-bar">170 : 2 : 22 : 41</div> -->
+      <img src="images/Universal 2.webp" alt="Spray Product 2">
+      <h4>Spray Mastery 02</h4>
+      <p>Weight: <select><option>60ml</option></select></p>
+      <p>$12.00 <span class="old-price">$16.00</span></p>
+      <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <div class="badge">20%</div>
+      <img src="images/Universal 3.webp" alt="Spray Product 3">
+      <h4>Spray Mastery 03</h4>
+      <p>Weight: <select><option>60ml</option></select></p>
+      <p>$18.00 <span class="old-price">$22.00</span></p>
+      <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <div class="badge">20%</div>
+      <img src="images/Universal 4.webp" alt="Spray Product 4">
+      <h4>Spray Mastery 04</h4>
+      <p>Weight: <select><option>60ml</option></select></p>
+      <p>$18.00 <span class="old-price">$22.00</span></p>
+      <button class="btn">Add to Cart</button>
+    </div>
+  </div>
+<!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h2>Sprays</h2>
+        <p>
+          Precision sprayers ensure targeted application, minimizing environmental impact 
+          while maximizing crop yield and health.
+        </p>
+        <p class="copyright">© 2025, Sprays WorkDo, Powered by WorkDo.io</p>
+      </div>
+      <div class="footer-col">
+        <h3>Navigation :</h3>
+        <ul>
+          <li><a href="Index.html">Home</a></li>
+          <li><a href="#">Catalog</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>About us:</h3>
+        <ul>
+          <li><a href="Contact.html">Contact</a></li>
+          <li><a href="AboutUs.html">About us</a></li>
+          <li><a href="Faqs.html">Faqs</a></li>
+          <li><a href="Privacy.html">Privacy Policy</a></li>
+          <li><a href="Shipping.html">Shipping & Policy</a></li>
+          <li><a href="Terms.html">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col social-col">
+        <h3>Share:</h3>
+        <div class="social-icons">
+          <a href="#"><img src="images/play.png" alt="YouTube"></a>
+          <a href="#"><img src="images/instagram.png" alt="Instagram"></a>
+          <a href="#"><img src="images/messanger.png" alt="Messenger"></a>
+          <a href="#"><img src="images/twitter.png" alt="Twitter"></a>
+        </div>
+        <div class="payment-icons">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg" alt="Amex">
+        </div>
+      </div>
+    </div>
+  </footer>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Select all dropdown <a> links
+  const dropdownToggles = document.querySelectorAll(".dropdown > a");
+
+  dropdownToggles.forEach(toggle => {
+    const parent = toggle.parentElement;
+    const menu = parent.querySelector(".mega-menu, .dropdown-menu, .collections-menu");
+
+    if (menu) {
+      toggle.addEventListener("click", (e) => {
+        e.preventDefault(); // stop link navigation
+        e.stopPropagation(); // stop bubbling
+
+        const isOpen = menu.style.display === "block" || 
+                       menu.style.display === "flex" || 
+                       menu.style.display === "grid";
+
+        // Close all other dropdowns
+        document.querySelectorAll(".mega-menu, .dropdown-menu, .collections-menu").forEach(m => {
+          m.style.display = "none";
+          m.style.opacity = "0";
+          m.style.transform = "translateY(10px)";
+        });
+
+        // Toggle this one
+        if (!isOpen) {
+          if (menu.classList.contains("collections-menu")) {
+            menu.style.display = "grid";
+          } else if (menu.classList.contains("mega-menu")) {
+            menu.style.display = "flex";
+          } else {
+            menu.style.display = "block";
+          }
+
+          // 👇 make it visible
+          menu.style.opacity = "1";
+          menu.style.transform = "translateY(0)";
+        } else {
+          // 👇 hide it again
+          menu.style.display = "none";
+          menu.style.opacity = "0";
+          menu.style.transform = "translateY(10px)";
+        }
+      });
+
+      // 👇 Close menu when mouse leaves it
+      menu.addEventListener("mouseleave", () => {
+        menu.style.display = "none";
+        menu.style.opacity = "0";
+        menu.style.transform = "translateY(10px)";
+      });
+    }
+  });
+
+  // Close menus when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".dropdown")) {
+      document.querySelectorAll(".mega-menu, .dropdown-menu, .collections-menu").forEach(menu => {
+        menu.style.display = "none";
+        menu.style.opacity = "0";
+        menu.style.transform = "translateY(10px)";
+      });
+    }
+  });
+});
+
+
+  // USER DROPDOWN TOGGLE
+  document.addEventListener("DOMContentLoaded", function () {
+    const userBtn = document.querySelector(".user-dropdown-toggle");
+    const userMenu = document.querySelector(".user-dropdown-menu");
+    const userContainer = document.querySelector(".user-dropdown-container");
+
+    userBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      userMenu.style.display =
+        userMenu.style.display === "block" ? "none" : "block";
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!userContainer.contains(e.target)) {
+        userMenu.style.display = "none";
+      }
+    });
+  });
+</script>
+</body>
+</html>

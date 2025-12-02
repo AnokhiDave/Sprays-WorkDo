@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Footer</title>
+  <style>
+    /* Footer section */
+    .footer {
+      background: #000;
+      color: #fff;
+      padding: 40px 60px;
+      font-family: Arial, sans-serif;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+      margin-top: 0px;
+    }
+
+    .footer h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .footer p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: white;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-col ul li {
+      margin: 8px 0;
+    }
+
+    .footer-col ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .footer-col ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .copyright {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #bbb;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .social-icons img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 5px;
+      transition: 0.3s;
+    }
+
+    .social-icons img:hover {
+      transform: scale(1.1);
+    }
+
+    .payment-icons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .payment-icons img {
+      height: 20px;
+      background: #fff;
+      padding: 4px 6px;
+      border-radius: 4px;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    .payment-icons img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .footer-container {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 30px;
+      }
+      .footer h2 {
+        font-size: 34px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .footer {
+        padding: 30px 30px;
+      }
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+      }
+      .footer h2 {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer {
+        padding: 30px 20px;
+      }
+
+      .social-icons,
+      .payment-icons {
+        justify-content: center;
+      }
+
+      .footer h2 {
+        font-size: 26px;
+      }
+
+      .footer h3 {
+        font-size: 16px;
+      }
+
+      .footer p,
+      .footer-col ul li a {
+        font-size: 13px;
+      }
+
+      .payment-icons img {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+
+      <!-- Left side -->
+      <div class="footer-col">
+        <h2>Sprays</h2>
+        <p>
+          Precision sprayers ensure targeted application, minimizing environmental impact 
+          while maximizing crop yield and health. Furthermore, irrigation systems utilize 
+          sprays to distribute water efficiently.
+        </p>
+        <p class="copyright">© 2025, Sprays WorkDo, Powered by WorkDo.io</p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="footer-col">
+        <h3>Navigation :</h3>
+        <ul>
+          <li><a href="Index.html">Home</a></li>
+          <li><a href="#">Catalog</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- About us -->
+      <div class="footer-col">
+        <h3>About us:</h3>
+        <ul>
+          <li><a href="Contact.html">Contact</a></li>
+          <li><a href="AboutUs.html">About us</a></li>
+          <li><a href="Faqs.html">Faqs</a></li>
+          <li><a href="Privacy.html">Privacy Policy</a></li>
+          <li><a href="Shipping.html">Shipping & Policy</a></li>
+          <li><a href="Terms.html">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- Social & Payments -->
+      <div class="footer-col social-col">
+        <h3>Share:</h3>
+        <div class="social-icons">
+          <a href="#"><img src="images/play.png" alt="YouTube"></a>
+          <a href="#"><img src="images/instagram.png" alt="Instagram"></a>
+          <a href="#"><img src="images/messanger.png" alt="Messenger"></a>
+          <a href="#"><img src="images/twitter.png" alt="X"></a>
+        </div>
+        <div class="payment-icons">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg" alt="Amex">
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

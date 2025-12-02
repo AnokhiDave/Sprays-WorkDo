@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout - Sprays WorkDo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .checkout-container {
+      display: flex;
+      max-width: 1100px;
+      margin: 30px auto;
+      gap: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .checkout-left {
+      flex: 2;
+    }
+
+    .checkout-right {
+      flex: 1;
+      background: #fafafa;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 1px solid #eee;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .checkout-section {
+      margin-bottom: 25px;
+    }
+
+    .checkout-section h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .name-group, .city-group, .card-info {
+      display: flex;
+      gap: 10px;
+    }
+
+    .name-group input,
+    .city-group input,
+    .city-group select,
+    .card-info input {
+      flex: 1;
+    }
+
+    .shipping-option {
+      padding: 10px;
+      border: 2px solid #ccc;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .shipping-option.active {
+      border-color: #0070f3;
+      background: #e6f0ff;
+    }
+
+    .payment-btn {
+      padding: 10px 15px;
+      border: 1px solid #ccc;
+      background: white;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .payment-btn.active {
+      background: #0070f3;
+      color: white;
+    }
+
+    .pay-btn {
+      background: #0070f3;
+      color: white;
+      padding: 15px;
+      width: 100%;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .pay-btn:hover {
+      background: #005bb5;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 15px 0;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 5px 0;
+    }
+
+    .summary-row.total {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    hr {
+      margin: 15px 0;
+    }
+
+    @media (max-width: 768px) {
+      .checkout-container {
+        flex-direction: column;
+        padding: 15px;
+      }
+
+      .checkout-right {
+        order: -1;
+        border-left: none;
+        border-bottom: 1px solid #eee;
+        margin-bottom: 20px;
+      }
+
+      .name-group, .city-group, .card-info {
+        flex-direction: column;
+      }
+
+      h1 {
+        text-align: center;
+      }
+
+      .pay-btn {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="checkout-container">
+    <!-- RIGHT SECTION (MOBILE FIRST) -->
+    <div class="checkout-right">
+      <h2>Order Summary</h2>
+      <div class="cart-item">
+        <div>
+          <strong>Pegasus Eau De Parfum</strong><br>
+          <small>demi / white</small>
+        </div>
+        <span>$20.00</span>
+      </div>
+
+      <div class="cart-item">
+        <div>
+          <strong>Absolu Aventus Dry Woody</strong><br>
+          <small>Fresh & Fruity 75ml</small>
+        </div>
+        <span>$20.00</span>
+      </div>
+
+      <hr>
+      <div class="summary-row"><span>Subtotal</span><span>$40.00</span></div>
+      <div class="summary-row"><span>Shipping</span><span>$19.15</span></div>
+      <div class="summary-row total"><span>Total</span><span>$59.15</span></div>
+    </div>
+
+    <!-- LEFT SECTION -->
+    <div class="checkout-left">
+      <h1>Sprays WorkDo</h1>
+
+      <!-- Contact -->
+      <section class="checkout-section">
+        <h2>Contact</h2>
+        <input type="email" placeholder="Email or mobile phone number" class="full"/>
+        <label><input type="checkbox"/> Email me with news and offers</label>
+      </section>
+
+      <!-- Delivery -->
+      <section class="checkout-section">
+        <h2>Delivery</h2>
+        <select>
+          <option>United States</option>
+          <option>India</option>
+          <option>Canada</option>
+        </select>
+        <div class="name-group">
+          <input type="text" placeholder="First name (optional)"/>
+          <input type="text" placeholder="Last name" required/>
+        </div>
+        <input type="text" placeholder="Address"/>
+        <input type="text" placeholder="Apartment, suite, etc. (optional)"/>
+        <div class="city-group">
+          <input type="text" placeholder="City"/>
+          <select>
+            <option>Georgia</option>
+          </select>
+          <input type="text" placeholder="ZIP code"/>
+        </div>
+        <label><input type="checkbox"/> Save this information for next time</label>
+      </section>
+
+      <!-- Shipping -->
+      <section class="checkout-section">
+        <h2>Shipping method</h2>
+        <div class="shipping-option active">
+          <input type="radio" checked name="shipping"/> Standard — $19.15
+        </div>
+      </section>
+
+      <!-- Payment -->
+      <section class="checkout-section">
+        <h2>Payment</h2>
+        <p class="secure">All transactions are secure and encrypted.</p>
+        <div class="payment-box">
+          <button class="payment-btn active">Credit Card</button>
+        </div>
+        <input type="text" placeholder="Card number"/>
+        <div class="card-info">
+          <input type="text" placeholder="Expiration date (MM / YY)"/>
+          <input type="text" placeholder="Security code"/>
+        </div>
+        <input type="text" placeholder="Name on card"/>
+        <label><input type="checkbox" checked/> Use shipping address as billing address</label>
+      </section>
+
+      <button class="pay-btn">Pay now</button>
+    </div>
+  </div>
+
+  <script>
+    // Toggle shipping option highlight
+    const shippingOption = document.querySelector('.shipping-option');
+    shippingOption.addEventListener('click', () => {
+      shippingOption.classList.toggle('active');
+    });
+
+    // Payment button toggle
+    const paymentBtn = document.querySelector('.payment-btn');
+    paymentBtn.addEventListener('click', () => {
+      paymentBtn.classList.add('active');
+    });
+
+    // Simple form validation
+    document.querySelector('.pay-btn').addEventListener('click', () => {
+      const lastName = document.querySelector('input[placeholder="Last name"]').value;
+      const cardNumber = document.querySelector('input[placeholder="Card number"]').value;
+
+      if (lastName.trim() === '' || cardNumber.trim() === '') {
+        alert('⚠️ Please fill out required fields.');
+      } else {
+        alert('✅ Payment successful (Demo)');
+      }
+    });
+  </script>
+</body>
+</html>

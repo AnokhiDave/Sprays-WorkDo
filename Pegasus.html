@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Page</title>
+  <link rel="stylesheet" href="Style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      color: #111;
+    }
+
+    iframe {
+      width: 100%;
+      border: none;
+    }
+
+    p {
+      font-size: 15px;
+    }
+
+    h2, h3 {
+      font-weight: 700;
+      margin-bottom: 23px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 0;
+      margin-top: -50px;
+    }
+
+    /* ---------- SECTION 1: Product Detail ---------- */
+    .product-detail {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      margin: 40px auto;
+      max-width: 1200px;
+    }
+
+    .product-images {
+      display: flex;
+      gap: 15px;
+    }
+
+    .product-thumbs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .product-thumbs img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .product-thumbs img:hover {
+      border-color: #000;
+    }
+
+    .product-info {
+      flex: 1;
+      margin-top: 40px;
+    }
+
+    .price {
+      font-size: 14px;
+      font-weight: 200;
+      margin: 10px 0;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      margin: 15px 0;
+    }
+
+    .quantity input {
+      width: 125px;
+      height: 25px;
+      text-align: center;
+      margin: 0px 5px;
+      font-size: 14px;
+      border-radius: 14px;
+    }
+
+    .weight-options button {
+      margin-right: 10px;
+      padding: 7px 14px;
+      border: 1px solid #111;
+      background: #fff;
+      cursor: pointer;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    .weight-options button.active {
+      background: #111;
+      color: #fff;
+    }
+
+    .actions button {
+      padding: 10px 19px;
+      border: none;
+      border-radius: 25px;
+      margin-right: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 13px;
+    }
+
+    .actions .add {
+      background: #111;
+      color: #fff;
+    }
+
+    .actions .buy {
+      background: #fff;
+      border: 1px solid #111;
+    }
+
+    /* ---------- SECTION 2: Recently Viewed ---------- */
+    .recent-products h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #777;
+      margin-left: 5px;
+    }
+
+    /* ---------- SECTION 3: Highlight ---------- */
+    .highlight {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .highlight img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 15px;
+    }
+
+    .highlight-content {
+      flex: 1;
+    }
+
+    .highlight-content button {
+      margin-top: 15px;
+      padding: 10px 18px;
+      border-radius: 20px;
+      border: none;
+      background: #111;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* ---------- SECTION 4: Reviews ---------- */
+    .review-form {
+      display: none;
+      background: #fff;
+      padding: 30px;
+      margin-top: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 700px;
+      margin-left: 250px;
+    }
+
+    .review-form h2 {
+      margin-bottom: 15px;
+    }
+
+    .review-form label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .review-form input,
+    .review-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .review-form textarea {
+      height: 100px;
+      resize: none;
+    }
+
+    .upload-box {
+      width: 80px;
+      height: 80px;
+      border: 2px dashed #aaa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      margin-top: 6px;
+      cursor: pointer;
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      color: #555;
+      margin-top: 10px;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .form-actions .cancel {
+      background: #fff;
+      border: 1px solid #111;
+      padding: 10px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .form-actions .submit {
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    /* ---------- Testimonials ---------- */
+    .testimonials {
+      text-align: center;
+      padding: 50px 0;
+      margin-top: -74px;
+    }
+
+    .testimonials h2 {
+      font-size: 3rem;
+      margin-bottom: 28px;
+      font-weight: bold;
+      color: black;
+      margin-right: 810px;
+    }
+
+    .testimonials-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .testimonial-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 20px;
+      width: 500px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    .testimonial-card img {
+      width: 110px;
+      height: 80px;
+      object-fit: contain;
+    }
+
+    .testimonial-content h3 {
+      margin: 0 0 5px;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    .testimonial-content p {
+      font-size: 0.9rem;
+      margin: 5px 0;
+      color: black;
+    }
+
+    .rating {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    /* ---------- SECTION 5: Product Showcase ---------- */
+    .showcase h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .showcase-card {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .showcase-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .showcase-card select,
+    .showcase-card button {
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: 20px;
+    }
+
+    .showcase-card button {
+      background: #111;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media(max-width: 768px) {
+      .product-detail {
+        flex-direction: column;
+      }
+      .highlight {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="top-bar">
+    <div style="color: white;">Monday - Friday &nbsp; 8:00 AM - 9:00 PM</div>
+    <div class="lang-currency">
+      <select>
+        <option>English</option>
+        <option>Spanish</option>
+      </select>
+      <select>
+        <option>USD</option>
+        <option>EUR</option>
+      </select>
+      <div class="links">
+        <a href="Faqs.html">Faq</a>
+        <a href="AboutUs.html">About Us</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <div class="navbar-left">
+      <a href="Index.html"><h1>Sprays |</h1></a>
+
+      <div class="dropdown">
+        <a href="#">All Categories <i class="fas fa-chevron-down"></i></a>
+        <div class="mega-menu">
+          <div class="mega-column">
+            <h4>Universal Fragrances</h4>
+            <a href="Cassili.html">Cassili Eau De Parfum</a>
+            <a href="Delina La.html">Delina La Rosee</a>
+            <a href="Delina.html">Delina Eau De Parfum</a>
+            <a href="Pegasus.html">Pegasus Eau De Parfum</a>
+            <a href="Oriana.html">Oriana Eau De Parfum</a>
+          </div>
+          <div class="mega-column">
+            <h4>Signature Perfumes</h4>
+            <a href="Althair.html">Althair Eau De Parfum</a>
+            <a href="Carlisle.html">Carlisle Eau De Parfum</a>
+            <a href="Greenley.html">Greenley Eau De Parfum</a>
+            <a href="Herod.html">Herod Eau De Parfum</a>
+          </div>
+          <div class="mega-column">
+            <h4>Unisex Perfume</h4>
+            <a href="Air.html">Cologne Arabic Air</a>
+            <a href="Rose.html">Cologne Gripped Rose</a>
+            <a href="Sea.html">Cologne Sapphire Sea</a>
+            <a href="Races.html">Cologne To The Races</a>
+          </div>
+          <div class="collection-item">
+            <img src="images/all spray 1.webp" alt="Signature Perfumes">
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <a href="#">Pages <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="Contact.html">Contact</a></li>
+          <li><a href="AboutUs.html">About Us</a></li>
+          <li><a href="Faqs.html">FAQs</a></li>
+          <li><a href="Privacy.html">Privacy Policy</a></li>
+          <li><a href="Shipping.html">Shipping & Policy</a></li>
+          <li><a href="Terms.html">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="dropdown">
+        <a href="#">Collections <i class="fas fa-chevron-down"></i></a>
+        <div class="collections-menu">
+          <div class="collection-item">
+            <a href="Signature.html"><img src="images/spray 1.jpg" alt="Signature Perfumes"></a>
+            <a href="Signature.html"><span>Signature Perfumes</span></a>
+          </div>
+          <div class="collection-item">
+            <a href="Unisex.html"><img src="images/spray 2.webp" alt="Unisex Perfume"></a>
+            <a href="Unisex.html"><span>Unisex Perfume</span></a>
+          </div>
+          <div class="collection-item">
+            <a href="Men's.html"><img src="images/spray 3.webp" alt="Men’s Fragrances"></a>
+            <a href="Men's.html"><span>Men’s Fragrances</span></a>
+          </div>
+          <div class="collection-item">
+            <a href="Universal.html"><img src="images/spray 4.webp" alt="Universal Fragrances"></a>
+            <a href="Universal.html"><span>Universal Fragrances</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <a href="#">Blog <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="Blog.html">Blog Page</a></li>
+          <li><a href="Article.html">Article Page</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <div class="user-dropdown-container" id="userDropdown">
+        <button class="user-dropdown-toggle">
+          <i class="fa-solid fa-user"></i>
+        </button>
+        <div class="user-dropdown-menu">
+          <a href="Login.html">Log in</a>
+          <a href="Register.html">Create Account</a>
+          <a href="Wishlist.html">Wishlist</a>
+          <a href="Compare.html">Compare</a>
+        </div>
+      </div>
+      <div class="cart">🛒 <span>$0.00</span></div>
+    </div>
+  </div>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+  <!-- Section 1: Product Detail -->
+  <div class="container product-detail">
+    <div class="product-images">
+      <!-- Main Image -->
+      <div class="main-image-container">
+        <img id="mainImage" src="images/hero 1.webp" alt="Cologne">
+      </div>
+
+      <!-- Thumbnails -->
+      <div class="product-thumbs">
+        <img src="images/hero 1.webp" alt="Thumb 1" onclick="changeImage(this)">
+        <img src="images/hero 1.1.webp" alt="Thumb 2" onclick="changeImage(this)">
+        <img src="images/hero 1.2.webp" alt="Thumb 3" onclick="changeImage(this)">
+        <img src="images/hero 1.3.webp" alt="Thumb 4" onclick="changeImage(this)">
+      </div>
+    </div>
+
+    <div class="product-info">
+      <h2 style="font-size: 40px;">Pegasus Eau De Parfum</h2>
+      <p>
+        PEGASUS EAU DE PARFUM is an indulgent luxury fragrance that imparts sophistication and elegance...
+      </p>
+      <div class="price">$20.00</div>
+
+      <div class="quantity">
+        <input type="text" value="-          1          +">
+      </div>
+
+      <div class="weight-options">
+        <button class="active">75ml</button>
+        <button>95ml</button>
+      </div>
+
+      <div class="actions">
+        <button class="add">Add to Cart</button>
+        <button class="buy">Buy it now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Recently Viewed -->
+  <div class="container recent-products">
+    <h2>Recently Viewed Products</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="images/All spray 2.webp" alt="">
+        <h3>Cassili Eau De Parfum</h3>
+        <p>$20.00 <span class="old-price">$30.00</span></p>
+      </div>
+      <div class="product-card">
+        <img src="images/All spray 3.webp" alt="">
+        <h3>Cologne Gripped Rose</h3>
+        <p>$32.00</p>
+      </div>
+      <div class="product-card">
+        <img src="images/All spray 4.webp" alt="">
+        <h3>Greenley Eau De Parfum</h3>
+        <p>$20.00 <span class="old-price">$25.00</span></p>
+      </div>
+      <div class="product-card">
+        <img src="images/All spray 5.webp" alt="">
+        <h3>Cologne Arabic Air</h3>
+        <p>$20.00 <span class="old-price">$25.00</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Highlight -->
+  <div class="container highlight">
+    <div class="highlight-content">
+      <span>Sprays</span>
+      <h2>Stellar Explorations</h2>
+      <p>
+        A space-themed setting is a vast expanse that beckons with its cosmic mysteries and celestial wonders...
+      </p>
+      <button>Show More</button>
+    </div>
+    <img src="images/Explorations.webp" alt="Stellar Explorations">
+  </div>
+
+  <!-- Section 4: Reviews -->
+  <div class="container reviews">
+    <h2 style="text-align: center; font-size: 26px;">Customer Reviews</h2>
+    <div class="reviews-top">
+      <p style="text-align: center; font-size: 16px; margin-top: -13px">Be the first to write a review</p>
+      <button onclick="toggleReviewForm()" style="text-align: center; margin-left: 550px;">Write a review</button>
+    </div>
+
+    <!-- Hidden Review Form -->
+    <div id="reviewForm" class="review-form">
+      <h2>Write a review</h2>
+      <form>
+        <label>Rating</label>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <label>Review Title</label>
+        <input type="text" placeholder="Give your review a title" maxlength="100">
+        <label>Review</label>
+        <textarea placeholder="Write your comments here"></textarea>
+        <label>Picture/Video (optional)</label>
+        <div class="upload-box">⬆</div>
+        <label>Name (displayed publicly)</label>
+        <input type="text" placeholder="Enter your name (public)">
+        <label>Email</label>
+        <input type="email" placeholder="Enter your email (private)">
+        <p class="disclaimer">
+          By submitting your review, you agree to our terms, privacy and content policies.
+        </p>
+        <div class="form-actions">
+          <button type="button" onclick="toggleReviewForm()" class="cancel">Cancel review</button>
+          <button type="submit" class="submit">Submit Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Section 4.1: Testimonials -->
+  <section class="testimonials">
+    <div class="testimonials-wrapper">
+      <div class="testimonial-card">
+        <img src="images/all spray 1.webp" alt="Perfume bottle">
+        <div class="testimonial-content">
+          <h3>Excellent!</h3>
+          <p>...review content...</p>
+          <p><strong>Isabel Hanson, SEO Manger</strong></p>
+          <span class="rating">★★★★★ 4.5 / 5.0</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <img src="images/perfume 2.avif" alt="Perfume bottle">
+        <div class="testimonial-content">
+          <h3>Great Products !!</h3>
+          <p>...review content...</p>
+          <p><strong>Ewan Sharpe, Developer</strong></p>
+          <span class="rating">★★★★★ 4.5 / 5.0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Showcase -->
+  <div class="container showcase">
+    <h2>Transforming Surfaces with Spray Mastery</h2>
+    <div class="showcase-grid">
+      <div class="showcase-card">
+        <img src="images/Product 4.webp" alt="">
+        <h3>Pegasus Eau De Parfum</h3>
+        <p>Weight:
+          <select><option>60ml</option></select>
+        </p>
+        <p>$20.00 <span class="old-price">$25.00</span></p>
+        <button>Add to Cart</button>
+      </div>
+      <div class="showcase-card">
+        <img src="images/Product 1.webp" alt="">
+        <h3>Herod Eau De Parfum</h3>
+        <p>Weight:
+          <select><option>80ml</option></select>
+        </p>
+        <p>$10.00</p>
+        <button>Add to Cart</button>
+      </div>
+      <div class="showcase-card">
+        <img src="images/Product 2.webp" alt="">
+        <h3>Greenley Eau De Parfum</h3>
+        <p>Weight:
+          <select><option>50ml</option></select>
+        </p>
+        <p>$20.00 <span class="old-price">$25.00</span></p>
+        <button>Add to Cart</button>
+      </div>
+      <div class="showcase-card">
+        <img src="images/Produt 5.webp" alt="">
+        <h3>Carlisle Eau De Parfum</h3>
+        <p>Weight:
+          <select><option>60ml</option></select>
+        </p>
+        <p>$25.00</p>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h2>Sprays</h2>
+        <p>
+          Precision sprayers ensure targeted application, minimizing environmental impact 
+          while maximizing crop yield and health.
+        </p>
+        <p class="copyright">© 2025, Sprays WorkDo, Powered by WorkDo.io</p>
+      </div>
+      <div class="footer-col">
+        <h3>Navigation :</h3>
+        <ul>
+          <li><a href="Index.html">Home</a></li>
+          <li><a href="#">Catalog</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>About us:</h3>
+        <ul>
+          <li><a href="Contact.html">Contact</a></li>
+          <li><a href="AboutUs.html">About us</a></li>
+          <li><a href="Faqs.html">Faqs</a></li>
+          <li><a href="Privacy.html">Privacy Policy</a></li>
+          <li><a href="Shipping.html">Shipping & Policy</a></li>
+          <li><a href="Terms.html">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col social-col">
+        <h3>Share:</h3>
+        <div class="social-icons">
+          <a href="#"><img src="images/play.png" alt="YouTube"></a>
+          <a href="#"><img src="images/instagram.png" alt="Instagram"></a>
+          <a href="#"><img src="images/messanger.png" alt="Messenger"></a>
+          <a href="#"><img src="images/twitter.png" alt="Twitter"></a>
+        </div>
+        <div class="payment-icons">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg" alt="Amex">
+        </div>
+      </div>
+    </div>
+  </footer>
+<script>
+
+  function changeImage(smallImg) {
+    document.getElementById("mainImage").src = smallImg.src;
+  }
+
+  function toggleReviewForm() {
+    const form = document.getElementById("reviewForm");
+    form.style.display = form.style.display === "block" ? "none" : "block";
+  }
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Select all dropdown <a> links
+  const dropdownToggles = document.querySelectorAll(".dropdown > a");
+
+  dropdownToggles.forEach(toggle => {
+    const parent = toggle.parentElement;
+    const menu = parent.querySelector(".mega-menu, .dropdown-menu, .collections-menu");
+
+    if (menu) {
+      toggle.addEventListener("click", (e) => {
+        e.preventDefault(); // stop link navigation
+        e.stopPropagation(); // stop bubbling
+
+        const isOpen = menu.style.display === "block" || 
+                       menu.style.display === "flex" || 
+                       menu.style.display === "grid";
+
+        // Close all other dropdowns
+        document.querySelectorAll(".mega-menu, .dropdown-menu, .collections-menu").forEach(m => {
+          m.style.display = "none";
+          m.style.opacity = "0";
+          m.style.transform = "translateY(10px)";
+        });
+
+        // Toggle this one
+        if (!isOpen) {
+          if (menu.classList.contains("collections-menu")) {
+            menu.style.display = "grid";
+          } else if (menu.classList.contains("mega-menu")) {
+            menu.style.display = "flex";
+          } else {
+            menu.style.display = "block";
+          }
+
+          // 👇 make it visible
+          menu.style.opacity = "1";
+          menu.style.transform = "translateY(0)";
+        } else {
+          // 👇 hide it again
+          menu.style.display = "none";
+          menu.style.opacity = "0";
+          menu.style.transform = "translateY(10px)";
+        }
+      });
+
+      // 👇 Close menu when mouse leaves it
+      menu.addEventListener("mouseleave", () => {
+        menu.style.display = "none";
+        menu.style.opacity = "0";
+        menu.style.transform = "translateY(10px)";
+      });
+    }
+  });
+
+  // Close menus when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".dropdown")) {
+      document.querySelectorAll(".mega-menu, .dropdown-menu, .collections-menu").forEach(menu => {
+        menu.style.display = "none";
+        menu.style.opacity = "0";
+        menu.style.transform = "translateY(10px)";
+      });
+    }
+  });
+});
+
+
+  // USER DROPDOWN TOGGLE
+  document.addEventListener("DOMContentLoaded", function () {
+    const userBtn = document.querySelector(".user-dropdown-toggle");
+    const userMenu = document.querySelector(".user-dropdown-menu");
+    const userContainer = document.querySelector(".user-dropdown-container");
+
+    userBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      userMenu.style.display =
+        userMenu.style.display === "block" ? "none" : "block";
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!userContainer.contains(e.target)) {
+        userMenu.style.display = "none";
+      }
+    });
+  });
+
+</script>
+</body>
+</html>
